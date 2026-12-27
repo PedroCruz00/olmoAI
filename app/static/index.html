@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olmo · qué ver, leer o jugar</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<aside class="rama">
+  <div id="buho" class="buho" data-estado="reposo">
+    <svg viewBox="0 0 240 250" role="img" aria-label="Olmo, un búho con lentes posado en una rama">
+      <path class="palo" d="M2 222 Q70 208 128 217 T238 210 L238 222 Q170 230 122 229 T2 234Z"/>
+      <path class="hoja" d="M206 211 q6 -22 26 -24 q-2 20 -26 24Z"/>
+      <path class="hoja" d="M22 219 q-10 -14 -20 -12 q4 14 20 12Z"/>
+      <g class="cuerpo">
+        <path class="pluma" d="M58 118 Q50 70 62 34 Q82 52 102 52 Q120 48 138 52 Q158 52 178 34 Q190 70 182 118 Q198 214 120 218 Q42 214 58 118Z"/>
+        <path class="pecho" d="M82 146 Q120 126 158 146 Q164 206 120 210 Q76 206 82 146Z"/>
+        <path class="motas" d="M98 160 q6 8 12 0 M130 160 q6 8 12 0 M114 174 q6 8 12 0 M96 186 q6 8 12 0 M132 186 q6 8 12 0"/>
+        <path class="ala" d="M58 122 Q40 168 68 206 Q82 168 74 128Z"/>
+        <path class="ala ala-der" d="M182 122 Q200 168 172 206 Q158 168 166 128Z"/>
+        <g class="cabeza">
+          <circle class="disco" cx="91" cy="94" r="31"/><circle class="disco" cx="149" cy="94" r="31"/>
+          <g class="iris"><circle cx="91" cy="94" r="20"/><circle cx="149" cy="94" r="20"/></g>
+          <g class="pupilas"><circle cx="91" cy="94" r="10"/><circle cx="149" cy="94" r="10"/>
+            <circle class="brillo" cx="95" cy="90" r="3.4"/><circle class="brillo" cx="153" cy="90" r="3.4"/></g>
+          <g class="parpados"><rect x="60" y="63" width="62" height="62" rx="31"/><rect x="118" y="63" width="62" height="62" rx="31"/></g>
+          <g class="lentes"><circle cx="91" cy="94" r="29"/><circle cx="149" cy="94" r="29"/><path d="M62 88 L54 82 M178 88 L186 82"/></g>
+          <path class="cejas" d="M64 62 Q86 52 110 68 M176 62 Q154 52 130 68"/>
+          <path class="pico" d="M112 108 Q120 102 128 108 L120 121Z"/><path class="pico pico-bajo" d="M114 114 L126 114 L120 125Z"/>
+        </g>
+        <path class="garras" d="M98 212 v12 M106 213 v12 M134 213 v12 M142 212 v12"/>
+      </g>
+    </svg>
+  </div>
+  <div class="identidad"><h1>Olmo</h1><p id="estado" role="status">En su rama, escuchando</p></div>
+  <section class="cuaderno" aria-labelledby="t-cuaderno">
+    <h2 id="t-cuaderno">Lo que Olmo sabe de ti</h2>
+    <div id="cuaderno"></div>
+  </section>
+</aside>
+
+<main>
+  <header>
+    <button id="abrir-ajustes" class="modelo-actual" type="button">Conectar un modelo</button>
+    <button id="nueva" type="button">Nueva conversación</button>
+  </header>
+  <div id="charla" class="charla" tabindex="0" aria-label="Conversación"><div id="mensajes" class="mensajes" aria-live="polite"></div></div>
+  <form id="formulario">
+    <label class="oculto" for="entrada">Mensaje para Olmo</label>
+    <textarea id="entrada" rows="1" maxlength="8000" placeholder="Escríbele a Olmo…"></textarea>
+    <button id="enviar" type="submit">Enviar</button>
+  </form>
+</main>
+
+<dialog id="ajustes" aria-labelledby="t-ajustes">
+  <div class="cabeza-dialogo"><h2 id="t-ajustes">Modelos de IA</h2><button id="cerrar-ajustes" type="button">Cerrar</button></div>
+  <p>Pega la API key de uno o más proveedores. Al conectarla se comprueba y verás sus modelos disponibles.</p>
+  <div id="proveedores"></div>
+  <label class="recordar"><input type="checkbox" id="recordar"> <span>Recordar mis claves en este navegador. Si no lo marcas, se borran al cerrar la pestaña.</span></label>
+  <p class="nota">Las claves pasan por tu servidor local solo para llamar al proveedor; nunca se guardan en él. Cada proveedor cobra el uso a tu cuenta.</p>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
